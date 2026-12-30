@@ -19,7 +19,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Show Xcode & system info
         run: |
@@ -28,12 +28,12 @@ jobs:
           node -v || true
 
       - name: Setup Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           version: "11.17.0"
 
@@ -80,7 +80,7 @@ jobs:
           ls -lh "$GITHUB_WORKSPACE/Pulse-ios-unsigned.ipa"
 
       - name: Upload unsigned IPA artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Pulse-ios-unsigned-ipa
           path: Pulse-ios-unsigned.ipa
