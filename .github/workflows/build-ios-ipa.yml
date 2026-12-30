@@ -56,19 +56,6 @@ jobs:
           echo "Using workspace=$WORKSPACE scheme=$SCHEME"
           xcodebuild \
             -workspace "$WORKSPACE" \
-            -scheme ExpoModulesCore \
-            -configuration Release \
-            -destination 'generic/platform=iOS' \
-            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" \
-            SWIFT_ENABLE_EXPLICIT_MODULES=NO \
-            COMPILER_INDEX_STORE_ENABLE=NO \
-            build
-          ls -la "$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/ExpoModulesCore" || true
-          xcodebuild \
-            -workspace "$WORKSPACE" \
             -scheme "$SCHEME" \
             -configuration Release \
             -destination 'generic/platform=iOS' \

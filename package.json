@@ -105,6 +105,14 @@
         "buildFromSource": [
           "expo-background-task"
         ]
+      },
+      "apple": {
+        "exclude": [
+          "@expo/log-box"
+        ],
+        "buildFromSource": [
+          ".*"
+        ]
       }
     }
   }
