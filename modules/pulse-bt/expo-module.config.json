@@ -1,0 +1,9 @@
+{
+  "platforms": ["android", "ios"],
+  "android": {
+    "modules": ["app.pulse.bt.PulseBtModule"]
+  },
+  "ios": {
+    "modules": ["PulseBtModule"]
+  }
+}
