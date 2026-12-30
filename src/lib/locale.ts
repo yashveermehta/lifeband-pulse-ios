@@ -17,7 +17,19 @@ export const onLocaleChange = (f: () => void) => void listeners.add(f);
 let decimal: string | null = null;
 listeners.add(() => (decimal = null));
 /** The locale's decimal mark ("." in English, "," in German and Russian). */
-export const decimalMark = () => (decimal ??= new Intl.NumberFormat(locale).formatToParts(1.1).find((p) => p.type === "decimal")?.value ?? ".");
+export const decimalMark = () =>
+  (decimal ??= (() => {
+    try {
+      const fmt = new Intl.NumberFormat(locale);
+      if (typeof fmt.formatToParts === "function") {
+        return fmt.formatToParts(1.1).find((p) => p.type === "decimal")?.value ?? ".";
+      }
+      const s = fmt.format(1.1);
+      return s.length === 3 ? s[1] : ".";
+    } catch {
+      return ".";
+    }
+  })());
 
 /** `v.toFixed(d)` with the locale's decimal mark: "5,8" in German and Russian. For numbers shown to the person. */
 export const localeFixed = (v: number, d: number) => v.toFixed(d).replace(".", decimalMark());
