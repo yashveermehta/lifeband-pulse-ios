@@ -279,7 +279,7 @@ export function HealthScreen() {
   const { t } = useTranslation("health");
   // `now` is the query's clock (epoch ms): "2 minutes ago" is as of the load.
   const { data, error, reload } = useScreen(healthQuery, HEALTH_KEY);
-  if (!data) return error ? <ErrorView title={t("title.health")} retry={reload} /> : <HealthLoading />;
+  if (!data) return error ? <ErrorView title={t("title.health")} retry={reload} error={error} /> : <HealthLoading />;
   const { vm, now, hasBp, energy, food } = data;
   return (
     <PageShell title={t("title.health")}>
