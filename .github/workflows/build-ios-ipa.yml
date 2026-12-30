@@ -55,8 +55,8 @@ jobs:
           SCHEME=$(basename "$WORKSPACE" .xcworkspace)
           echo "Using workspace=$WORKSPACE scheme=$SCHEME"
           xcodebuild \
-            -project Pods/Pods.xcodeproj \
-            -target ExpoModulesCore \
+            -workspace "$WORKSPACE" \
+            -scheme ExpoModulesCore \
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -derivedDataPath "$RUNNER_TEMP/DerivedData" \
