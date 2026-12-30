@@ -23,6 +23,7 @@ export function ScreenError({ error, retry }: ErrorBoundaryProps) {
       <Icon icon={CircleAlert} size={28} tone="muted-foreground" />
       <Text className="text-center text-[17px] font-semibold leading-6 text-foreground">{t("screen.title")}</Text>
       <Text className="max-w-72 text-center text-[15px] leading-[22px] text-foreground-secondary">{t("screen.body")}</Text>
+      {!!error?.message && <Text selectable className="max-w-80 text-center text-[11px] text-foreground-muted">{error.message}</Text>}
       <View className="mt-2 flex-row gap-3">
         <Button variant="secondary" onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))}>
           {t("actions.back", { ns: "common" })}
